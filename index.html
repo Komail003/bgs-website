@@ -1,0 +1,587 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Booster Game Studios</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* 🎨 COLOR SYSTEM (4 COLORS) */
+      :root {
+        --dark: #0d0d14;
+        --purple: #ec212c;
+        --cyan: #00e5ff;
+        --coral: #ff3c5f;
+        --text: #f1f1f1;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Orbitron", sans-serif;
+        background: var(--dark);
+        color: var(--text);
+        overflow-x: hidden !important;
+      }
+
+      /* 🔥 HERO SECTION */
+      /* HERO SECTION FIXED */
+      .hero {
+        position: relative;
+        height: 100vh;
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        overflow: hidden;
+        background: radial-gradient(circle at top left, #0d0d14, #141428);
+      }
+
+      .hero canvas#heroParticles {
+        position: absolute;
+        top: 0;
+        left: 0;
+        z-index: 0;
+        width: 100%;
+        height: 100%;
+      }
+
+      .hero-content {
+        position: relative;
+        z-index: 2;
+        padding: 20px;
+        max-width: 900px;
+      }
+
+      .hero h1 {
+        font-size: 4rem;
+        font-weight: 800;
+        line-height: 1.1;
+        background: linear-gradient(90deg, #7b2cbf, #00e5ff);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        margin-bottom: 20px;
+      }
+
+      .hero h1 span {
+        display: block;
+        font-size: 4.5rem;
+        background: linear-gradient(90deg, #ff3c5f, #00e5ff);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+
+      .hero p {
+        font-size: 1.3rem;
+        margin-bottom: 40px;
+        opacity: 0.85;
+      }
+
+      .hero-buttons {
+        display: flex;
+        gap: 20px;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+
+      .hero .btn {
+        padding: 16px 30px;
+        font-size: 1rem;
+        font-weight: bold;
+        border-radius: 8px;
+        border: none;
+        cursor: pointer;
+        transition: 0.4s ease;
+        box-shadow: 0 0 10px transparent;
+      }
+
+      .btn-primary {
+        background: #7b2cbf;
+        color: white;
+      }
+
+      .btn-primary:hover {
+        background: #00e5ff;
+        color: black;
+        box-shadow: 0 0 20px #00e5ff;
+      }
+
+      .btn-secondary {
+        background: transparent;
+        border: 2px solid #ff3c5f;
+        color: #ff3c5f;
+      }
+
+      .btn-secondary:hover {
+        background: #ff3c5f;
+        color: black;
+        box-shadow: 0 0 15px #ff3c5f;
+      }
+
+      /* RESPONSIVE */
+      @media (max-width: 768px) {
+        .hero h1 {
+          font-size: 3rem;
+        }
+        .hero h1 span {
+          font-size: 3.5rem;
+        }
+        .hero p {
+          font-size: 1.1rem;
+        }
+      }
+      /* 🎮 GAMES SECTION */
+      .games {
+        padding: 80px 20px;
+        text-align: center;
+      }
+
+      .games h2 {
+        margin-bottom: 40px;
+        color: var(--cyan);
+      }
+
+      /* GAME GRID */
+      .game-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 40px;
+      }
+
+      /* CARD */
+      .card {
+        position: relative;
+        overflow: hidden;
+        border-radius: 16px;
+        background: #141428;
+        transition: 0.4s ease;
+        color: #fff;
+        cursor: pointer;
+        box-shadow: 0 0 0 transparent;
+      }
+
+      /* IMAGE */
+      .card img {
+        width: 100%;
+        height: 260px;
+        border-radius: 20px;
+        object-fit: cover;
+        transition: 0.5s ease;
+      }
+
+      /* GRADIENT OVERLAY */
+      .card::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(to top, #0d0d14 20%, transparent 70%);
+      }
+
+      /* CONTENT */
+      .card h3,
+      .card p {
+        position: absolute;
+        left: 20px;
+        z-index: 2;
+        transition: 0.4s ease;
+      }
+
+      .card h3 {
+        bottom: 60px;
+        color: #00e5ff;
+        font-size: 1.2rem;
+      }
+
+      .card p {
+        bottom: 30px;
+        font-size: 0.9rem;
+        opacity: 0.8;
+      }
+
+      /* HOVER EFFECT */
+      .card:hover {
+        transform: translateY(-12px);
+        box-shadow: 0 0 25px #7b2cbf;
+      }
+
+      .card:hover img {
+        transform: scale(1.05);
+      }
+
+      .card:hover h3 {
+        color: #ff3c5f;
+      }
+
+      .card {
+        background: #151522;
+        padding: 20px;
+        border-radius: 12px;
+        transition: 0.3s ease;
+        border: 1px solid transparent;
+      }
+
+      .card:hover {
+        transform: translateY(-10px);
+        border: 1px solid var(--purple);
+        box-shadow: 0 0 20px var(--purple);
+      }
+
+      .card h3 {
+        margin-bottom: 10px;
+        color: var(--purple);
+      }
+
+      /* ⚡ ABOUT SECTION */
+      .about {
+        padding: 80px 20px;
+        text-align: center;
+        background: linear-gradient(180deg, var(--dark), #141428);
+      }
+
+      .about h2 {
+        color: var(--coral);
+        margin-bottom: 20px;
+      }
+
+      /* 📬 FOOTER */
+      footer {
+        padding: 30px;
+        text-align: center;
+        background: #090910;
+        font-size: 0.9rem;
+        opacity: 0.6;
+      }
+
+      /* ✨ FADE-IN ANIMATION */
+      .fade-in {
+        opacity: 0;
+        transform: translateY(40px);
+        transition: all 1s ease;
+      }
+
+      .fade-in.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      /* NAVBAR */
+      .navbar {
+        position: sticky;
+        top: 0;
+        width: 100%;
+        background: linear-gradient(90deg, var(--purple), var(--cyan));
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 15px 40px;
+        z-index: 999;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+      }
+
+      .navbar .logo {
+        font-weight: 800;
+        font-size: 1.5rem;
+        color: #f1f1f1;
+        letter-spacing: 1px;
+      }
+
+      .navbar .nav-links {
+        list-style: none;
+        display: flex;
+        gap: 25px;
+      }
+
+      .navbar .nav-links li a {
+        color: #f1f1f1;
+        font-weight: bold;
+        text-decoration: none;
+        transition: 0.3s ease;
+        padding: 6px 10px;
+        border-radius: 5px;
+      }
+
+      .navbar .nav-links li a:hover {
+        background: var(--coral);
+        color: black;
+        box-shadow: 0 0 12px var(--coral);
+      }
+
+      /* MOBILE RESPONSIVE */
+      @media (max-width: 768px) {
+        .navbar {
+          gap: 10px;
+          padding: 15px 40px;
+        }
+
+        .navbar .nav-links {
+          flex-direction: column;
+          gap: 10px;
+        }
+      }
+      /* MOBILE OPTIMIZATION */
+      @media (max-width: 768px) {
+        /* HERO TEXT */
+        .hero h1 {
+          font-size: 2.5rem;
+        }
+        .hero h1 span {
+          font-size: 3rem;
+        }
+        .hero p {
+          font-size: 1rem;
+        }
+
+        /* HERO BUTTONS */
+        .hero-buttons {
+          flex-direction: column;
+          gap: 15px;
+        }
+
+        /* GAME GRID STACKING */
+        .game-grid {
+          grid-template-columns: 1fr; /* single column for mobile */
+          gap: 25px;
+        }
+
+        /* CARD IMAGE HEIGHT */
+        .card img {
+          height: 200px;
+        }
+
+        /* ABOUT SECTION TEXT */
+        .about p {
+          font-size: 1rem;
+          line-height: 1.5rem;
+        }
+
+        /* NAVBAR */
+        .navbar {
+          padding: 15px 40px;
+        }
+        .navbar .nav-links {
+          flex-direction: column;
+          width: 100%;
+          align-items: left;
+          gap: 30px;
+        }
+        .navbar .nav-links li a {
+          padding: 8px 12px;
+          width: 100%;
+          text-align: center;
+        }
+      }
+      /* BURGER MENU STYLING */
+      .burger {
+        display: none;
+        flex-direction: column;
+        cursor: pointer;
+        gap: 5px;
+      }
+
+      .burger div {
+        width: 25px;
+        height: 3px;
+        background: #f1f1f1;
+        transition: all 0.3s ease;
+      }
+
+      /* MOBILE STYLING */
+      @media (max-width: 768px) {
+        .burger {
+          display: flex;
+        }
+
+        .navbar .nav-links {
+          position: fixed; /* Changed from absolute to fixed */
+          top: 0; /* start from top */
+          right: 0;
+          height: 100%; /* full screen height */
+          width: 200px;
+          background: var(--purple);
+          flex-direction: column;
+          padding: 70px 20px 20px 20px; /* top padding to leave space for navbar */
+          transform: translateX(100%);
+          transition: transform 0.3s ease;
+          box-shadow: -4px 0 15px rgba(0, 0, 0, 0.3);
+          z-index: 9999; /* above everything */
+        }
+
+        .navbar .nav-links.active {
+          transform: translateX(0); /* slide in */
+        }
+
+        .navbar .nav-links li a {
+          padding: 10px 0;
+          width: 100%;
+          text-align: left !important;
+        }
+
+        /* Burger animation */
+        .burger.toggle div:nth-child(1) {
+          transform: rotate(45deg) translate(5px, 5px);
+        }
+        .burger.toggle div:nth-child(2) {
+          opacity: 0;
+        }
+        .burger.toggle div:nth-child(3) {
+          transform: rotate(-45deg) translate(5px, -5px);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="navbar">
+      <div class="logo">BOOSTER</div>
+      <div class="burger">
+        <div></div>
+        <div></div>
+        <div></div>
+      </div>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="privacy.html">Privacy Policy</a></li>
+      </ul>
+    </nav>
+    <!-- 🔥 HERO -->
+    <section class="hero">
+      <div class="hero-content">
+        <h1>BOOSTER <span>GAMES STUDIOS</span></h1>
+        <p>Level Up the Future of Gaming</p>
+      </div>
+
+      <!-- Optional background particles -->
+      <canvas id="heroParticles"></canvas>
+    </section>
+    <!-- 🎮 GAMES -->
+    <section class="games fade-in">
+      <h2>Featured Games</h2>
+      <div class="game-grid">
+        <a
+          href="https://apps.apple.com/nz/developer/muhammad-iazaz-akmal/id1740780121"
+          target="_blank"
+          class="card"
+        >
+          <img src="./assets/img1.webp" alt="" />
+          <h3>Vegas Gangster Shooting Games</h3>
+          <p>Rule the City. Break the Law. Become the Legend.</p>
+        </a>
+        <a
+          href="https://apps.apple.com/nz/app/fps-gun-shooting-game-2024/id6499583710"
+          target="_blank"
+          class="card"
+        >
+          <img src="./assets/img3.webp" alt="" />
+          <h3>FPS Gun Shooting Game 2024</h3>
+          <p>Conquer the Galaxy. Become the Ultimate Space Commander.</p>
+        </a>
+        <a
+          href="https://apps.apple.com/nz/app/girl-school-tutor/id6514316666"
+          target="_blank"
+          class="card"
+        >
+          <img src="./assets/img4.webp" alt="" />
+          <h3>Girl School Tutor</h3>
+          <p>Teach. Inspire. Build Your Dream Classroom.</p>
+        </a>
+        <a
+          href="https://apps.apple.com/nz/developer/muhammad-iazaz-akmal/id1740780121"
+          target="_blank"
+          class="card"
+        >
+          <img src="./assets/img2.webp" alt="" />
+          <h3>Car Transport: Truck Driving</h3>
+          <p>Load. Transport. Deliver with Precision.</p>
+        </a>
+      </div>
+    </section>
+
+    <!-- ⚡ ABOUT -->
+    <section class="about fade-in">
+      <h2>Built for Speed. Designed for Impact.</h2>
+      <p>
+        Booster Game Studios creates immersive, high-performance gaming
+        experiences for the next generation of players worldwide.
+      </p>
+    </section>
+
+    <!-- 📬 FOOTER -->
+    <footer>© 2026 Booster Game Studios — All Rights Reserved</footer>
+
+    <script>
+      const canvas = document.getElementById("heroParticles");
+      const ctx = canvas.getContext("2d");
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const particles = [];
+      for (let i = 0; i < 150; i++) {
+        particles.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          r: Math.random() * 2 + 1,
+          dx: (Math.random() - 0.5) * 0.5,
+          dy: (Math.random() - 0.5) * 0.5,
+        });
+      }
+
+      function animate() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        particles.forEach((p) => {
+          p.x += p.dx;
+          p.y += p.dy;
+          if (p.x > canvas.width) p.x = 0;
+          if (p.x < 0) p.x = canvas.width;
+          if (p.y > canvas.height) p.y = 0;
+          if (p.y < 0) p.y = canvas.height;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = "rgba(255,255,255,0.3)";
+          ctx.fill();
+        });
+        requestAnimationFrame(animate);
+      }
+
+      animate();
+      window.addEventListener("resize", () => {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      });
+      /* 👀 SCROLL FADE-IN EFFECT */
+      const faders = document.querySelectorAll(".fade-in");
+
+      const appearOptions = {
+        threshold: 0.3,
+      };
+
+      const appearOnScroll = new IntersectionObserver(function (
+        entries,
+        observer,
+      ) {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add("visible");
+          observer.unobserve(entry.target);
+        });
+      }, appearOptions);
+
+      faders.forEach((fader) => {
+        appearOnScroll.observe(fader);
+      });
+      // BURGER MENU TOGGLE
+      const burger = document.querySelector(".burger");
+      const navLinks = document.querySelector(".nav-links");
+
+      burger.addEventListener("click", () => {
+        navLinks.classList.toggle("active");
+        burger.classList.toggle("toggle");
+      });
+    </script>
+  </body>
+</html>

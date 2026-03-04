@@ -1,0 +1,547 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Privacy Policy - Booster Game Studios</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --dark: #0d0d14;
+        --purple: #ec212c;
+        --cyan: #00e5ff;
+        --coral: #ff3c5f;
+        --text: #f1f1f1;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Orbitron", sans-serif;
+        background: var(--dark);
+        color: var(--text);
+        line-height: 1.7;
+        overflow-x: hidden; /* Prevent horizontal scrolling */
+      }
+
+      a {
+        color: var(--cyan);
+        text-decoration: none;
+      }
+
+      a:hover {
+        text-decoration: underline;
+      }
+
+      /* HEADER */
+      header {
+        padding: 20px 40px;
+        text-align: center;
+        color: #fff;
+        font-size: 2rem;
+        font-weight: 800;
+        letter-spacing: 1px;
+      }
+
+      /* PAGE CONTENT */
+      .privacy-container {
+        max-width: 900px;
+        margin: 40px auto;
+        padding: 0 20px;
+      }
+
+      /* HEADINGS */
+      h2,
+      h3 {
+        color: var(--coral);
+        margin: 20px 0 10px;
+      }
+
+      p {
+        margin-bottom: 15px;
+        color: var(--text);
+      }
+
+      /* LISTS */
+      ul,
+      ol {
+        margin-left: 20px;
+        margin-bottom: 20px;
+      }
+
+      /* BUTTON BACK LINK */
+      .back-btn {
+        display: inline-block;
+        margin-top: 30px;
+        padding: 12px 25px;
+        background: var(--purple);
+        color: white;
+        font-weight: bold;
+        border-radius: 8px;
+        transition: 0.3s ease;
+      }
+
+      .back-btn:hover {
+        background: var(--cyan);
+        color: black;
+        box-shadow: 0 0 12px var(--cyan);
+      }
+
+      /* FOOTER */
+      footer {
+        padding: 20px;
+        text-align: center;
+        background: #090910;
+        color: #888;
+        font-size: 0.9rem;
+        margin-top: 40px;
+      }
+
+      /* RESPONSIVE */
+      @media (max-width: 768px) {
+        header {
+          font-size: 1.5rem;
+        }
+        .privacy-container {
+          padding: 0 15px;
+        }
+      }
+      /* NAVBAR */
+      .navbar {
+        position: sticky;
+        top: 0;
+        width: 100%;
+        background: linear-gradient(90deg, var(--purple), var(--cyan));
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 15px 40px;
+        z-index: 999;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+      }
+
+      .navbar .logo {
+        font-weight: 800;
+        font-size: 1.5rem;
+        color: #f1f1f1;
+        letter-spacing: 1px;
+      }
+
+      .navbar .nav-links {
+        list-style: none;
+        display: flex;
+        gap: 25px;
+      }
+
+      .navbar .nav-links li a {
+        color: #f1f1f1;
+        font-weight: bold;
+        text-decoration: none;
+        transition: 0.3s ease;
+        padding: 6px 10px;
+        border-radius: 5px;
+      }
+
+      .navbar .nav-links li a:hover {
+        background: var(--coral);
+        color: black;
+        box-shadow: 0 0 12px var(--coral);
+      }
+      /* BURGER MENU STYLING */
+      .burger {
+        display: none;
+        flex-direction: column;
+        cursor: pointer;
+        gap: 5px;
+      }
+
+      .burger div {
+        width: 25px;
+        height: 3px;
+        background: #f1f1f1;
+        transition: all 0.3s ease;
+      }
+
+      /* MOBILE STYLING */
+      @media (max-width: 768px) {
+        .burger {
+          display: flex;
+        }
+
+        .navbar .nav-links {
+          position: fixed; /* Changed from absolute to fixed */
+          top: 0; /* start from top */
+          right: 0;
+          height: 100%; /* full screen height */
+          width: 200px;
+          background: var(--purple);
+          flex-direction: column;
+          padding: 70px 20px 20px 20px; /* top padding to leave space for navbar */
+          transform: translateX(100%);
+          transition: transform 0.3s ease;
+          box-shadow: -4px 0 15px rgba(0, 0, 0, 0.3);
+          z-index: 9999; /* above everything */
+        }
+
+        .navbar .nav-links.active {
+          transform: translateX(0); /* slide in */
+        }
+
+        .navbar .nav-links li a {
+          padding: 10px 0;
+          width: 100%;
+          text-align: left;
+        }
+
+        /* Burger animation */
+        .burger.toggle div:nth-child(1) {
+          transform: rotate(45deg) translate(5px, 5px);
+        }
+        .burger.toggle div:nth-child(2) {
+          opacity: 0;
+        }
+        .burger.toggle div:nth-child(3) {
+          transform: rotate(-45deg) translate(5px, -5px);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="navbar">
+      <div class="logo">BOOSTER</div>
+      <div class="burger">
+        <div></div>
+        <div></div>
+        <div></div>
+      </div>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="privacy.html">Privacy Policy</a></li>
+      </ul>
+    </nav>
+    <header>Privacy Policy - Booster Game Studios</header>
+
+    <div class="privacy-container">
+      <!-- Begin Original Policy Text -->
+      <p>Muhammad Iazaz Akmal</p>
+      <p>
+        This privacy policy describes our policies and procedures on the
+        collection, use and disclosure of your information when you use the
+        service and tells you about your privacy rights and how the law protects
+        you. We use your personal data to provide and improve the service. By
+        using the service, you agree to the collection and use of information in
+        accordance with this privacy policy. This privacy policy describes our
+        policies and procedures on the collection, use and disclosure of your
+        information when you use the service and tells you about your privacy
+        rights and how the law protects you. We use your personal data to
+        provide and improve the service. By using the service, you agree to the
+        collection and use of information in accordance with this privacy
+        policy.
+      </p>
+
+      <p>For the purposes of this Privacy Policy:</p>
+
+      <p>
+        Account means a unique account created for you to access our service or
+        parts of our service. Affiliate means an entity that controls, is
+        controlled by or is under common control with a party, where "control"
+        means ownership of 50% or more of the shares, equity interest or other
+        securities entitled to vote for election of directors or other managing
+        authority. Application refers to games, the software program provided by
+        the company of MUHAMMAD IAZAZ AKMAL company (referred to as either "the
+        Company", "We", "Us" or "Our" in this Agreement) refers to games.
+      </p>
+
+      <p>Country Refers to: Australia</p>
+
+      <p>
+        Device means any device that can access the service such as a computer,
+        a cellphone or a digital tablet. Personal data is any information that
+        relates to an identified or identifiable individual. Service refers to
+        the application. Service provider means any natural or legal person who
+        processes the data on behalf of the company. It refers to third-party
+        companies or individuals employed by the company to facilitate the
+        service, to provide the service on behalf of the company, to perform
+        services related to the service or to assist the company in analyzing
+        how the service is used. Usage data refers to data collected
+        automatically, either generated by the use of the service or from the
+        service infrastructure itself (for example, the duration of a page
+        visit).
+      </p>
+
+      <p>Collecting and Using Your Personal Data</p>
+
+      <h3>Types of Data Collected</h3>
+
+      <p>Personal Data:</p>
+
+      <p>
+        While using our service, we may ask you to provide us with certain
+        personally identifiable information that can be used to contact or
+        identify You. Personally identifiable information may include, but is
+        not limited to:
+      </p>
+
+      <p>Usage Data</p>
+
+      <p>
+        Usage data is collected automatically when using the service. Usage data
+        may include information such as your device's Internet protocol address
+        (e.g. IP address), browser type, browser version, the pages of our
+        service that You visit, the time and date of your visit, the time spent
+        on those pages, unique device identifiers and other diagnostic data.
+        When you access the service by or through a mobile device, we may
+        collect certain information automatically, including, but not limited
+        to, the type of mobile device you use, your mobile device unique ID, the
+        IP address of your mobile device, your mobile operating system, the type
+        of mobile Internet browser you use, unique device identifiers and other
+        diagnostic data. We may also collect information that your browser sends
+        whenever you visit our service or when you access the service by or
+        through a mobile device. Information collected while using the
+        application. While using our application, in order to provide features
+        of our application, we may collect, with your prior permission.
+      </p>
+
+      <p>Information regarding your location</p>
+
+      <p>
+        We use this information to provide features of our service, to improve
+        and customize our service. The information may be uploaded to the
+        company's servers and/or a service provider's server or it may be simply
+        stored on your device. You can enable or disable access to this
+        information at any time, through your device settings.
+      </p>
+
+      <p>Use of Your Personal Data</p>
+
+      <p>The company may use personal data for the following purposes:</p>
+
+      <p>
+        To provide and maintain our service, including to monitor the usage of
+        our service.
+      </p>
+
+      <p>To manage your account.</p>
+
+      <p>To manage your registration as a user of the service.</p>
+
+      <p>
+        The Personal Data You provide can give you access to different
+        functionalities of the service that are available to you as a registered
+        user.
+      </p>
+
+      <p>
+        For the performance of a contract: the development, compliance and
+        undertaking of the purchase contract for the products, items or services
+        you have purchased or of any other contract with us through the service.
+      </p>
+
+      <p>
+        To contact you: To contact you by email,or other equivalent forms of
+        electronic communication, such as a mobile application's push
+        notifications regarding updates or informative communications related to
+        the functionalities, products or contracted services, including the
+        security updates, when necessary or reasonable for their implementation.
+      </p>
+
+      <p>
+        To provide you with news, special offers and general information about
+        other goods, services and events which we offer that are similar to
+        those that you have already purchased or enquired about unless You have
+        opted not to receive such information.
+      </p>
+
+      <p>To manage Your requests: To attend and manage Your requests to Us.</p>
+
+      <p>
+        For business transfers: We may use your information to evaluate or
+        conduct a merger, divestiture, restructuring, reorganization,
+        dissolution, or other sale or transfer of some or all of our assets,
+        whether as a going concern or as part of bankruptcy, liquidation, or
+        similar proceeding, in which personal data held by us about our service
+        users is among the assets transferred.
+      </p>
+
+      <p>
+        For other purposes: We may use your information for other purposes, such
+        as data analysis, identifying usage trends, determining the
+        effectiveness of our promotional campaigns and to evaluate and improve
+        our service, products, services, marketing and your experience.
+      </p>
+
+      <p>We may share Your personal information in the following situations:</p>
+
+      <p>
+        The Company will also retain Usage Data for internal analysis purposes.
+        Usage Data is generally retained for a shorter period of time, except
+        when this data is used to strengthen the security or to improve the
+        functionality of Our Service, or We are legally obligated to retain this
+        data for longer time periods.
+      </p>
+
+      <p>Transfer of Your Personal Data</p>
+
+      <p>
+        Your information, including Personal Data, is processed at the Company's
+        operating offices and in any other places where the parties involved in
+        the processing are located. It means that this information may be
+        transferred to — and maintained on — computers located outside of Your
+        state, province, country or other governmental jurisdiction where the
+        data protection laws may differ than those from Your jurisdiction.
+      </p>
+
+      <p>
+        Your consent to this Privacy Policy followed by Your submission of such
+        information represents Your agreement to that transfer.
+      </p>
+
+      <p>
+        The Company will take all steps reasonably necessary to ensure that your
+        data is treated securely and in accordance with this privacy policy and
+        no transfer of your personal data will take place to an organization or
+        a country unless there are adequate controls in place including the
+        security of Your data and other personal information.
+      </p>
+
+      <p>Delete Your Personal Data</p>
+
+      <p>
+        You have the right to delete or request that We assist in deleting the
+        personal data that we have collected about You. Our service may give you
+        the ability to delete certain information about you from within the
+        service.
+      </p>
+
+      <p>
+        You may update, amend, or delete Your information at any time by signing
+        in to your account, if you have one, and visiting the account settings
+        section that allows you to manage your personal information. You may
+        also contact Us to request access to, correct, or delete any personal
+        information that You have provided to Us.
+      </p>
+
+      <p>
+        Please note, however, that We may need to retain certain information
+        when we have a legal obligation or lawful basis to do so.
+      </p>
+
+      <p>Disclosure of Your Personal Data</p>
+
+      <p>Business Transactions</p>
+
+      <p>
+        If the Company is involved in a merger, acquisition or asset sale, Your
+        Personal Data may be transferred. We will provide notice before Your
+        Personal Data is transferred and becomes subject to a different Privacy
+        Policy.
+      </p>
+
+      <p>Comply with a legal obligation</p>
+
+      <p>
+        Protect and defend the rights or property of the Company Prevent or
+        investigate possible wrongdoing in connection with the Service Protect
+        the personal safety of Users of the Service or the public.
+      </p>
+
+      <p>Protect against legal liability:</p>
+
+      <p>Security of Your Personal Data</p>
+
+      <p>
+        The security of Your Personal Data is important to Us, but remember that
+        no method of transmission over the Internet, or method of electronic
+        storage is 100% secure. While We strive to use commercially acceptable
+        means to protect Your Personal Data, We cannot guarantee its absolute
+        security.
+      </p>
+
+      <p>Children's Privacy</p>
+
+      <p>
+        Our Service does not address anyone under the age of 13. We do not
+        knowingly collect personally identifiable information from anyone under
+        the age of 13. If You are a parent or guardian and You are aware that
+        Your child has provided Us with Personal Data, please contact Us. If We
+        become aware that We have collected Personal Data from anyone under the
+        age of 13 without verification of parental consent, We take steps to
+        remove that information from Our servers.
+      </p>
+
+      <p>
+        If We need to rely on consent as a legal basis for processing Your
+        information and Your country requires consent from a parent, We may
+        require Your parent's consent before We collect and use that
+        information.
+      </p>
+
+      <p>Links to Other Websites</p>
+
+      <p>
+        Our Service may contain links to other websites that are not operated by
+        Us. If You click on a third party link, You will be directed to that
+        third party's site. We strongly advise You to review the Privacy Policy
+        of every site You visit.
+      </p>
+
+      <p>
+        We have no control over and assume no responsibility for the content,
+        privacy policies or practices of any third party sites or services.
+      </p>
+
+      <p>Changes to this Privacy Policy</p>
+
+      <p>
+        We may update Our Privacy Policy from time to time. We will notify You
+        of any changes by posting the new Privacy Policy on this page.
+      </p>
+
+      <p>
+        We will let You know via email and/or a prominent notice on Our Service,
+        prior to the change becoming effective and update the "Last updated"
+        date at the top of this Privacy Policy.
+      </p>
+
+      <p>
+        You are advised to review this Privacy Policy periodically for any
+        changes. Changes to this Privacy Policy are effective when they are
+        posted on this page.
+      </p>
+
+      <p>Contact Us:</p>
+
+      <p>
+        If you have any questions about this Privacy Policy, You can contact us:
+      </p>
+
+      <p>
+        By email:
+        <a href="mailto:boostergamesstudios@gmail.com"
+          >boostergamesstudios@gmail.com</a
+        >
+      </p>
+      <!-- End Original Policy Text -->
+
+      <a href="index.html" class="back-btn">← Back to Home</a>
+    </div>
+
+    <footer>© 2026 Booster Game Studios — All Rights Reserved</footer>
+    <script>
+      const burger = document.querySelector(".burger");
+      const navLinks = document.querySelector(".nav-links");
+
+      burger.addEventListener("click", () => {
+        navLinks.classList.toggle("active");
+        burger.classList.toggle("toggle");
+      });
+    </script>
+  </body>
+</html>
